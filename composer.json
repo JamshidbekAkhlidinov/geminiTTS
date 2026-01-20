@@ -1,0 +1,26 @@
+{
+    "name": "ustadev/gemini-tts",
+    "description": "PHP package for Gemini 2.5 Native TTS API",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Ustadev",
+            "email": "ustadev@example.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "ext-curl": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "ustadev\\geminiTTS\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ustadev\\geminiTTS\\": "src/"
+        }
+    }
+}
