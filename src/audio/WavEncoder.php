@@ -14,7 +14,7 @@ class WavEncoder
         $fileSize = 36 + $dataSize;
 
         $header = pack(
-            'NNNNNNnnNNN',
+            'VVVVVvvVVvvVV',
             0x52494646, // RIFF
             $fileSize,
             0x57415645, // WAVE

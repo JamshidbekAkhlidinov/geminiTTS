@@ -1,0 +1,9 @@
+vendor/
+.env
+composer.lock
+error.data
+out.wav
+styled.wav
+.DS_Store
+src/.DS_Store
+!.gitignore

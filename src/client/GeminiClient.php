@@ -30,7 +30,7 @@ class GeminiClient
                 ]
             ],
             'generationConfig' => [
-                'responseModalities' => ['text', 'audio'],
+                'responseModalities' => ['audio'],
                 'speechConfig' => [
                     'voiceConfig' => [
                         'prebuiltVoiceConfig' => [
@@ -47,12 +47,28 @@ class GeminiClient
     public function generateMultiSpeaker(array $speakers, string $model = ModelInterface::GEMINI_2_5_FLASH_PREVIEW_TTS): string
     {
         // For multi-speaker, structure the prompt accordingly
-        $text = '';
+        $text = 'TTS the following conversation';
+        if (count($speakers) > 0) {
+            $speakerNames = array_map(function($s) { return $s['speaker']; }, $speakers);
+            $text .= ' between ' . implode(' and ', $speakerNames) . ':';
+        }
+        $text .= "\n";
         foreach ($speakers as $speaker) {
             $text .= "{$speaker['speaker']}: {$speaker['text']}\n";
         }
 
         $url = $this->baseUrl . "models/{$model}:generateContent?key={$this->apiKey}";
+
+        $speakerVoiceConfigs = array_map(function($speaker) {
+            return [
+                'speaker' => $speaker['speaker'],
+                'voiceConfig' => [
+                    'prebuiltVoiceConfig' => [
+                        'voiceName' => $speaker['voice']
+                    ]
+                ]
+            ];
+        }, $speakers);
 
         $data = [
             'contents' => [
@@ -65,11 +81,10 @@ class GeminiClient
                 ]
             ],
             'generationConfig' => [
-                'responseModalities' => ['text', 'audio'],
+                'responseModalities' => ['audio'],
                 'speechConfig' => [
-                    'voiceConfig' => [
-                        // For multi, perhaps no specific voice, or handle differently
-                        // Assuming API handles it
+                    'multiSpeakerVoiceConfig' => [
+                        'speakerVoiceConfigs' => $speakerVoiceConfigs
                     ]
                 ]
             ]

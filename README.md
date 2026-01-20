@@ -8,6 +8,13 @@ A PHP 7.4+ package for converting text to speech using Google's Gemini 2.5 Nativ
 composer require ustadev/gemini-tts
 ```
 
+Create a `.env` file in your project root with your Gemini API key:
+
+```bash
+cp .env.example .env
+# Edit .env and add your GEMINI_API_KEY
+```
+
 ## Usage
 
 ### Single Speaker

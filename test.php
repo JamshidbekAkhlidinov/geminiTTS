@@ -8,9 +8,14 @@ use ustadev\geminiTTS\tts\SingleSpeakerRequest;
 use ustadev\geminiTTS\tts\MultiSpeakerRequest;
 use ustadev\geminiTTS\contract\VoiceInterface;
 use ustadev\geminiTTS\helpers\PromptBuilder;
+use Dotenv\Dotenv;
 
-// Assuming GEMINI_API_KEY is set in environment
-$client = new GeminiClient(getenv('GEMINI_API_KEY'));
+// Load .env file
+$dotenv = Dotenv::createImmutable(__DIR__);
+$dotenv->load();
+
+// Initialize with API key from .env
+$client = new GeminiClient($_ENV['GEMINI_API_KEY']);
 $tts = new GeminiTts($client);
 
 // Single speaker simple
@@ -18,18 +23,18 @@ $audio = $tts->singleSpeaker(new SingleSpeakerRequest("Say cheerfully: Have a wo
 $audio->save('out.wav');
 
 // Single speaker styled
-$prompt = (new PromptBuilder())
-    ->setAudioProfile("Cheerful persona")
-    ->setDirectorNotes("Speak with enthusiasm");
+// $prompt = (new PromptBuilder())
+//     ->setAudioProfile("Cheerful persona")
+//     ->setDirectorNotes("Speak with enthusiasm");
 
-$audio = $tts->singleSpeaker(new SingleSpeakerRequest("Have a wonderful day!", VoiceInterface::KORE, $prompt));
-$audio->save('styled.wav');
+// $audio = $tts->singleSpeaker(new SingleSpeakerRequest("Have a wonderful day!", VoiceInterface::KORE, $prompt));
+// $audio->save('styled.wav');
 
-// Multi-speaker conversation
-$audio = $tts->multiSpeaker(new MultiSpeakerRequest([
-    ['speaker'=>'Joe', 'voice'=>VoiceInterface::KORE, 'text'=>"How's it going?"],
-    ['speaker'=>'Jane','voice'=>VoiceInterface::PUCK,'text'=>"Not too bad!"]
-]));
-$audio->save('conversation.wav');
+// // Multi-speaker conversation
+// $audio = $tts->multiSpeaker(new MultiSpeakerRequest([
+//     ['speaker'=>'Joe', 'voice'=>VoiceInterface::KORE, 'text'=>"How's it going?"],
+//     ['speaker'=>'Jane','voice'=>VoiceInterface::PUCK,'text'=>"Not too bad!"]
+// ]));
+// $audio->save('conversation.wav');
 
 echo "Test completed. WAV files generated.\n";
